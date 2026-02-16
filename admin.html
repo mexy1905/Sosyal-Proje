@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Yönetim Paneli</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Stil Dosyası Bağlantısı -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen p-4 md:p-10">
+
+    <div class="max-w-6xl mx-auto">
+        <!-- Üst Menü -->
+        <header class="flex flex-col md:flex-row justify-between items-center mb-10 gap-6 border-b border-slate-700 pb-8">
+            <div>
+                <h1 class="text-3xl font-extrabold text-white tracking-tight flex items-center gap-3">
+                    <i class="fas fa-user-shield text-blue-500"></i> Yönetim Paneli
+                </h1>
+                <p class="text-slate-400 mt-1">Gelen tüm yardım başvuruları ve sistem kararları.</p>
+            </div>
+            <div class="flex gap-3">
+                <a href="index.html" class="bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-lg text-sm font-bold transition-all flex items-center">
+                    <i class="fas fa-home mr-2"></i> Forma Dön
+                </a>
+                <button onclick="clearData()" class="bg-red-600/20 text-red-400 border border-red-600/30 px-4 py-2 rounded-lg text-sm font-bold hover:bg-red-600 hover:text-white transition-all">
+                    <i class="fas fa-trash-alt mr-2"></i> Tümünü Sil
+                </button>
+            </div>
+        </header>
+
+        <!-- İstatistik Özetleri -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <div class="stat-card bg-slate-800 border-slate-700">
+                <p class="stat-label text-blue-400">Toplam Başvuru</p>
+                <h2 id="totalApps" class="stat-value text-white">0</h2>
+                <div class="text-[10px] text-slate-500 mt-2 uppercase tracking-widest">Sistemdeki tüm kayıtlar</div>
+            </div>
+            <div class="stat-card bg-slate-800 border-slate-700 border-l-4 border-l-green-500">
+                <p class="stat-label text-green-400">Onaylananlar</p>
+                <h2 id="approvedApps" class="stat-value text-green-400">0</h2>
+                <div class="text-[10px] text-slate-500 mt-2 uppercase tracking-widest text-green-600/50">Kriterlere uygun</div>
+            </div>
+            <div class="stat-card bg-slate-800 border-slate-700 border-l-4 border-l-red-500">
+                <p class="stat-label text-red-400">Reddedilenler</p>
+                <h2 id="rejectedApps" class="stat-value text-red-400">0</h2>
+                <div class="text-[10px] text-slate-500 mt-2 uppercase tracking-widest text-red-600/50">Kriter dışı kalan</div>
+            </div>
+        </div>
+
+        <!-- Başvuru Listesi Tablosu -->
+        <div class="bg-slate-800 rounded-3xl border border-slate-700 overflow-hidden shadow-2xl">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                    <thead class="bg-slate-700/50 text-slate-300 text-[10px] uppercase font-bold tracking-widest">
+                        <tr>
+                            <th class="p-6">Başvuru Sahibi</th>
+                            <th class="p-6">T.C. Kimlik</th>
+                            <th class="p-6">Aylık Gelir</th>
+                            <th class="p-6">Sistem Kararı</th>
+                            <th class="p-6">Tarih</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminTableBody" class="divide-y divide-slate-700/50">
+                        <!-- Veriler admin.js tarafından buraya yerleştirilecek -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Veri Bulunamadı Durumu -->
+            <div id="noData" class="p-24 text-center text-slate-600 hidden">
+                <div class="mb-4">
+                    <i class="fas fa-inbox text-5xl opacity-20"></i>
+                </div>
+                <p class="italic text-lg">Henüz sisteme düşen bir başvuru bulunmuyor.</p>
+                <p class="text-sm opacity-50">index.html üzerinden deneme yapabilirsiniz.</p>
+            </div>
+        </div>
+
+        <footer class="mt-12 text-center">
+            <p class="text-slate-600 text-[10px] uppercase tracking-widest font-bold">
+                Güvenli Yönetim Katmanı &copy; 2024
+            </p>
+        </footer>
+    </div>
+
+    <!-- Admin Paneli Script Dosyası -->
+    <script src="admin.js"></script>
+</body>
+</html>

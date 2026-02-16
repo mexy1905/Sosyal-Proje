@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dijital Sosyal Destek Kapısı</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome (İkonlar için) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Harici Stil Dosyası -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+    <!-- Üst Menü / Navigasyon -->
+    <nav class="gradient-bg text-white p-4 shadow-xl sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center text-center">
+            <h1 class="text-xl font-bold flex items-center justify-center gap-2 w-full">
+                <i class="fas fa-hand-holding-heart"></i> Şeffaf Yardım Köprüsü
+            </h1>
+        </div>
+    </nav>
+
+    <!-- Tanıtım Alanı -->
+    <header class="py-10 px-4 text-center gradient-bg text-white mb-8">
+        <div class="container mx-auto">
+            <h2 class="text-3xl md:text-4xl font-extrabold mb-3 tracking-tight">Sosyal Yardım Başvuru Paneli</h2>
+            <p class="text-blue-100 max-w-2xl mx-auto text-sm italic opacity-90">
+                Lütfen aşağıdaki bilgileri beyan esasına göre eksiksiz doldurunuz. Başvurunuz kurul tarafından incelenip karara bağlanacaktır.
+            </p>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 pb-20">
+        <div class="max-w-4xl mx-auto space-y-10">
+            
+            <!-- Başvuru Durumu Sorgulama -->
+            <section class="glass-card p-6 rounded-3xl shadow-lg border border-gray-100 border-l-8 border-l-blue-500">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                    <div class="text-center md:text-left">
+                        <h3 class="text-lg font-bold text-blue-900">Başvuru Sonucu Sorgula</h3>
+                        <p class="text-xs text-gray-500">TC Kimlik numaranız ile güncel durumu öğrenin.</p>
+                    </div>
+                    <div class="flex w-full md:w-auto gap-2">
+                        <input type="text" id="checkTcNo" maxlength="11" class="form-input text-sm" placeholder="TC No giriniz">
+                        <button onclick="checkStatus()" class="bg-blue-600 text-white px-6 py-2 rounded-xl font-bold text-xs hover:bg-blue-700 transition-all flex items-center gap-2">
+                            <i class="fas fa-search"></i> SORGULA
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Sorgu Sonucu Alanı (Burada durum yazacak) -->
+                <div id="statusResult" class="hidden mt-6 p-5 rounded-2xl border-2 border-dashed border-gray-200 bg-gray-50 animate-fade-in">
+                    <div class="flex items-center gap-4">
+                        <div id="statusIcon" class="w-12 h-12 rounded-full flex items-center justify-center text-xl">
+                            <!-- İkon JS ile değişecek -->
+                        </div>
+                        <div>
+                            <p class="text-xs font-semibold text-gray-400 uppercase tracking-widest">Başvuru Durumu</p>
+                            <h4 id="statusText" class="text-lg font-black text-gray-800">Sorgulanıyor...</h4>
+                            <p id="statusDesc" class="text-sm text-gray-500 mt-1"></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Başvuru Formu Kartı -->
+            <section id="aidFormSection" class="glass-card p-6 md:p-10 rounded-3xl shadow-2xl border border-gray-100 edevlet-border">
+                <h3 class="text-xl font-bold text-blue-900 mb-8 flex items-center gap-2 border-b pb-4">
+                    <i class="fas fa-id-card text-blue-500"></i> Başvuru Sahibi Bilgileri
+                </h3>
+
+                <form id="aidForm" class="space-y-6">
+                    <!-- 1. Satır: Temel Kimlik Bilgileri -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div>
+                            <label>T.C. Kimlik No</label>
+                            <input type="text" id="tcNo" maxlength="11" class="form-input" placeholder="11 haneli numara" required>
+                        </div>
+                        <div>
+                            <label>Ad</label>
+                            <input type="text" id="firstName" class="form-input" placeholder="Adınız" required>
+                        </div>
+                        <div>
+                            <label>Soyad</label>
+                            <input type="text" id="lastName" class="form-input" placeholder="Soyadınız" required>
+                        </div>
+                    </div>
+
+                    <!-- 2. Satır: Yaş, Aile ve Sağlık -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div>
+                            <label>Yaş</label>
+                            <input type="number" id="age" class="form-input" placeholder="Örn: 42" required>
+                        </div>
+                        <div>
+                            <label>Aile Durumu</label>
+                            <select id="familyStatus" class="form-input" required>
+                                <option value="" disabled selected>Seçiniz</option>
+                                <option value="Bekar">Bekar</option>
+                                <option value="Evli">Evli</option>
+                                <option value="Evli ve Çocuklu">Evli ve Çocuklu</option>
+                                <option value="Boşanmış / Ayrı">Boşanmış / Ayrı</option>
+                                <option value="Dul / Yetim">Dul / Yetim</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Sağlık Durumu</label>
+                            <select id="healthStatus" class="form-input" required>
+                                <option value="" disabled selected>Seçiniz</option>
+                                <option value="Sağlıklı">Sağlıklı / Sorun Yok</option>
+                                <option value="Kronik Hasta">Kronik Hasta</option>
+                                <option value="Engelli">Engelli / Özel Gereksinim</option>
+                                <option value="Yaşlılık/Bakım">Bakıma Muhtaç</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 3. Satır: Ekonomik Durum -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label>Aylık Gelir Durumu (Beyan)</label>
+                            <div class="relative">
+                                <span class="absolute left-3 top-2.5 text-gray-400 font-bold">₺</span>
+                                <input type="number" id="income" class="form-input pl-8" placeholder="Örn: 15000" required>
+                            </div>
+                        </div>
+                        <div>
+                            <label>Kira / Ev Durumu</label>
+                            <select id="homeStatus" class="form-input" required>
+                                <option value="" disabled selected>Seçiniz</option>
+                                <option value="Kiracı">Kiracı</option>
+                                <option value="Kendi Evi">Kendi Evi (Mülk Sahibi)</option>
+                                <option value="Barınma Sorunu">Barınma Sorunu / Evsiz</option>
+                                <option value="Lojman/Diğer">Lojman / Diğer</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Dosya Yükleme Alanı -->
+                    <div class="file-drop-zone" onclick="document.getElementById('fileUpload').click()">
+                        <i class="fas fa-file-upload text-blue-400 text-3xl mb-2"></i>
+                        <p id="fileLabel" class="text-xs font-semibold text-gray-500">Gerekli Belgeleri (Kimlik, Maaş Bordrosu vb.) Buraya Yükleyin</p>
+                        <p class="text-[10px] text-gray-400 mt-1 italic">Tıklayarak dosya seçebilir veya sürükleyebilirsiniz.</p>
+                        <input type="file" class="hidden" id="fileUpload" onchange="handleFileSelect(this)">
+                    </div>
+
+                    <!-- Form Gönderme Butonu -->
+                    <button type="button" onclick="startVerification()" class="submit-btn text-lg uppercase tracking-widest flex items-center justify-center gap-3">
+                        <i class="fas fa-paper-plane"></i> Başvuruyu Onaya Gönder
+                    </button>
+                </form>
+            </section>
+
+            <!-- Sorgu ve Sonuç Paneli (Gerekli Yükleme Ekranı) -->
+            <section id="verifySection" class="bg-white p-10 rounded-3xl shadow-2xl edevlet-border mt-10 hidden border border-gray-100">
+                <!-- Yükleme Durumu -->
+                <div id="loading" class="text-center py-6">
+                    <div class="spinner mb-4"></div>
+                    <h4 class="text-blue-900 font-black tracking-widest animate-pulse">VERİLER GÜVENLİ VERİ TABANINA İŞLENİYOR</h4>
+                    <p class="text-xs text-gray-500 mt-2">Lütfen pencereyi kapatmayınız...</p>
+                </div>
+                
+                <!-- Başarılı Kayıt Mesajı -->
+                <div id="result" class="hidden text-center space-y-6">
+                    <div class="p-8 rounded-3xl bg-blue-50 border-2 border-dashed border-blue-200">
+                        <div class="w-16 h-16 bg-blue-500 text-white rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
+                            <i class="fas fa-check text-3xl"></i>
+                        </div>
+                        <h4 class="text-2xl font-black text-blue-900 uppercase tracking-tighter text-center">Başvuru Başarıyla Alındı</h4>
+                        <p class="text-gray-600 mt-4 leading-relaxed max-w-md mx-auto text-center">
+                            Tüm bilgileriniz sisteme güvenli bir şekilde aktarılmıştır. Başvurunuz <span class="font-bold text-blue-800">"Değerlendirme Bekliyor"</span> statüsündedir.
+                        </p>
+                        <div class="mt-6 flex justify-center gap-2 items-center text-xs font-bold text-amber-600 bg-amber-50 p-3 rounded-xl border border-amber-100">
+                            <i class="fas fa-info-circle"></i>
+                            Yönetici onayı sonrası sonuç tarafınıza bildirilecektir.
+                        </div>
+                    </div>
+                    
+                    <button onclick="window.location.reload()" class="inline-flex items-center gap-2 text-blue-600 font-bold hover:underline transition-all">
+                        <i class="fas fa-arrow-left text-sm"></i> Yeni Form Doldur
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Uygulama Mantığı -->
+    <script src="script.js"></script>
+</body>
+</html>
